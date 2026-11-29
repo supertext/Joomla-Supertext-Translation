@@ -43,5 +43,7 @@ COPY demo/createdb.php demo/state.php /opt/demo/
 COPY demo/entrypoint.sh /usr/local/bin/joomla-entrypoint
 RUN chmod +x /usr/local/bin/joomla-entrypoint
 
+# nosemgrep: missing-user-entrypoint -- demo image: Apache starts as root to bind the port and runs PHP as www-data
 ENTRYPOINT ["joomla-entrypoint"]
+# nosemgrep: missing-user -- demo image: Apache starts as root to bind the port and runs PHP as www-data
 CMD ["apache2-foreground"]

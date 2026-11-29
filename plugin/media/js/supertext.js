@@ -219,6 +219,7 @@
         list.querySelectorAll('.form-check').forEach((el) => el.remove());
         [...langs.values()].forEach((l, i) => {
           const checked = type === 'radio' ? (before[0] ?? [...langs.keys()][0]) === l.tag : before.length ? before.includes(l.tag) : i === 0;
+          // nosemgrep: react-unsanitized-method -- every value goes through esc(); type is radio or checkbox
           list.insertAdjacentHTML('beforeend', `
             <div class="form-check">
               <input class="form-check-input" type="${type}" name="st-export-target" id="st-x-${esc(l.tag)}" value="${esc(l.tag)}" ${checked ? 'checked' : ''}>
