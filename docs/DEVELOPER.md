@@ -149,8 +149,8 @@ You need PHP 8.3, Composer and a database (Joomla doesn't support SQLite; Postgr
 
 ```bash
 # Joomla
-curl -LO https://github.com/joomla/joomla-cms/releases/download/6.2.1/Joomla_6.2.1-Stable-Full_Package.zip
-mkdir site && cd site && unzip -q ../Joomla_6.2.1-Stable-Full_Package.zip
+curl -LO https://github.com/joomla/joomla-cms/releases/download/6.2.2/Joomla_6.2.2-Stable-Full_Package.zip
+mkdir site && cd site && unzip -q ../Joomla_6.2.2-Stable-Full_Package.zip
 php installation/joomla.php install -n --site-name="Dev" --admin-user="Dev" --admin-username=dev \
   --admin-password='choose-a-long-one' --admin-email=dev@example.com \
   --db-type=pgsql --db-host=127.0.0.1:5432 --db-user=postgres --db-pass=… --db-name=joomla --db-prefix=jos_
