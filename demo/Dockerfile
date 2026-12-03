@@ -4,7 +4,7 @@
 # Everything persistent is in PostgreSQL (DATABASE_URL), including configuration.php;
 # the container keeps no files between deploys. See docs/DEVELOPER.md -> Demo.
 
-FROM php:8.5-apache@sha256:256c25149bca6639f538ece3c5dda90684409227dec546b87ca174950569b8f1
+FROM php:8.6-apache@sha256:17e914da4f48db2a395f3a9e69206cd311b2d8dfdebc802477a31a69a246ecff
 
 ARG JOOMLA_VERSION=6.2.2
 ARG JOOMLA_LANGUAGES="de-CH fr-FR it-IT"
