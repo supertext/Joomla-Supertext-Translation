@@ -17,7 +17,7 @@ trap 'rm -rf "$TMP"' EXIT
 if [ -n "${PLUGIN_HEALTH_DIR:-}" ]; then
     SRC="$PLUGIN_HEALTH_DIR"
 else
-    git clone --quiet https://github.com/Supertext/Commando-Center-Supertext-Translation "$TMP/center"
+    git clone --quiet https://github.com/Supertext/PluginHealth-Supertext-Translation "$TMP/center"
     git -C "$TMP/center" checkout --quiet "$REF"
     SRC="$TMP/center"
 fi
@@ -35,10 +35,10 @@ printf '%s\n' "$VERSION" > "$DEST/VERSION"
 cat > "$DEST/README.md" <<EOT
 # Supertext Plugin Health (bundled copy)
 
-PHP part of [Supertext Plugin Health](https://github.com/Supertext/Commando-Center-Supertext-Translation/tree/main/plugin-health) (MIT licence, see LICENSE),
+PHP part of [Supertext Plugin Health](https://github.com/Supertext/PluginHealth-Supertext-Translation/tree/main/plugin-health) (MIT licence, see LICENSE),
 version $VERSION, commit \`$COMMIT\`, namespace \`Supertext\\Plugin\\System\\Supertext\\PluginHealth\` instead of \`Supertext\\PluginHealth\`.
 
-Don't edit these files: fix it in Commando-Center-Supertext-Translation/plugin-health, then run \`scripts/vendor-plugin-health.sh\`.
+Don't edit these files: fix it in PluginHealth-Supertext-Translation/plugin-health, then run \`scripts/vendor-plugin-health.sh\`.
 EOT
 if grep -rqP '(?<!System\\)Supertext\\PluginHealth' "$DEST" --include='*.php'; then
     echo "vendor-plugin-health: unprefixed Supertext\\PluginHealth reference left in $DEST" >&2
