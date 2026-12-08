@@ -50,6 +50,9 @@ updates:
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
+      # A new PHP line (8.5 → 8.6) is a decision too: Joomla has to support it first.
+      - dependency-name: "php"
+        update-types: ["version-update:semver-minor"]
     groups:
       docker:
         patterns: ["*"]
