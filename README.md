@@ -1,5 +1,7 @@
 # Supertext Translation for Joomla
 
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17902/badge)](https://www.bestpractices.dev/projects/17902)
+
 Translate Joomla articles into your site's other languages with **Supertext AI**, straight from the Articles list or the article editor.
 
 ![Demo: an editor opens an English article in the Joomla administrator, clicks Supertext, keeps German and French, clicks Translate and opens the new German article “Schweizer Schokolade, weltweit versandt”](docs/images/demo.gif)
@@ -117,6 +119,8 @@ Supertext offers AI and professional translation plugins for these systems:
 ## Support
 
 Questions, problems or ideas? Use the [Supertext support form](https://integrations.supertext.com/en/support?platform=joomla): describe what happened and you get an answer by email, in your language. Requests are tracked as issues in this repository, without your name and email address. Developers are welcome to open issues and pull requests here directly. Security issues: see [SECURITY.md](SECURITY.md).
+
+Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
