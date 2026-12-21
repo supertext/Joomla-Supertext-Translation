@@ -133,7 +133,7 @@ jobs:
           reports=$(grep '^report ' standin.log)
           echo "$reports"
           test "$(grep -c '"event":"installed"' <<< "$reports")" = "1"
-          grep -qF '"plugin":{"name":"Joomla-Supertext-Translation"' <<< "$reports"
+          grep -qF '"plugin":{"name":"joomla-supertext-translation"' <<< "$reports"
           grep -qF '"system":{"name":"Joomla","version":"'"$JOOMLA_VERSION"'"}' <<< "$reports"
           grep -qF '"callback":{"url":"http://127.0.0.1:8091/index.php?option=com_ajax&plugin=supertext&group=system&format=json"}' <<< "$reports"
           if grep -qF 'ci-key' standin.log; then echo "API key in a report"; exit 1; fi
@@ -141,7 +141,7 @@ jobs:
           sleep 2
           ping='http://127.0.0.1:8091/index.php?option=com_ajax&plugin=supertext&group=system&format=json'
           # Answered before the Language Filter could redirect to /en/.
-          test "$(curl -s "$ping&challenge=ci-challenge-0123456789")" = '{"ok":true,"plugin":"Joomla-Supertext-Translation","challenge":"ci-challenge-0123456789"}'
+          test "$(curl -s "$ping&challenge=ci-challenge-0123456789")" = '{"ok":true,"plugin":"joomla-supertext-translation","challenge":"ci-challenge-0123456789"}'
           test "$(curl -s -o /dev/null -w '%{http_code}' "$ping&challenge=bad")" = "400"
       - if: failure()
         run: cat standin.log; tail -50 site/administrator/logs/*.php || true

@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## Unreleased
 
+- Changed: version reports and the ping answer name the plugin by its slug, `joomla-supertext-translation`: the GitHub repository name in lower case, the identifier Supertext uses for it everywhere (admin plane, platform-api, Plugin Health). It sent `Joomla-Supertext-Translation` before; Plugin Health maps the old name, so the installation keeps its history. Requests to the Supertext API keep their User-Agent.
 - Changed: CI and the demo use Joomla 6.2.2 instead of 6.2.1.
 
 ## 1.1.0 — 2026-11-26

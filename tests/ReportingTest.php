@@ -107,7 +107,7 @@ final class ReportingTest extends TestCase
         $ok = Reporting::ping('abcdefghijklmnop_1234', true);
         self::assertSame(200, $ok->status);
         self::assertSame(['Content-Type' => 'application/json', 'Cache-Control' => 'no-store'], $ok->headers);
-        self::assertSame('{"ok":true,"plugin":"Joomla-Supertext-Translation","challenge":"abcdefghijklmnop_1234"}', $ok->body);
+        self::assertSame('{"ok":true,"plugin":"joomla-supertext-translation","challenge":"abcdefghijklmnop_1234"}', $ok->body);
 
         self::assertSame(400, Reporting::ping('<script>', true)->status);
         self::assertSame(400, Reporting::ping(['x'], true)->status);
@@ -126,7 +126,7 @@ final class ReportingTest extends TestCase
 
         [$report] = $this->reports();
         self::assertSame('https://www.example.ch', $report['site_url']);
-        self::assertSame(['name' => 'Joomla-Supertext-Translation', 'version' => '0.2.0'], $report['plugin']);
+        self::assertSame(['name' => 'joomla-supertext-translation', 'version' => '0.2.0'], $report['plugin']);
         self::assertSame(['name' => 'Joomla', 'version' => '6.1.4'], $report['system']);
         self::assertSame('PHP', $report['runtime']['name']);
         self::assertSame(Supertext::SDK_VERSION, $report['sdk_version'], 'the bundled SDK');

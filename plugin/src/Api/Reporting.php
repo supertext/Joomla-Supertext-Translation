@@ -35,6 +35,8 @@ final class Reporting
 {
     /** The plugin's GitHub repository name: the center reads its releases from there. */
     public const PLUGIN_NAME = 'Joomla-Supertext-Translation';
+    /** The plugin's slug for Supertext Plugin Health: its GitHub repository name in lower case (integrations-demo-assets → DEMOS.md). */
+    public const PLUGIN_SLUG = 'joomla-supertext-translation';
 
     public const SYSTEM_NAME = 'Joomla';
 
@@ -121,7 +123,7 @@ final class Reporting
     /** The answer of the ping endpoint (status, headers and body exactly as Plugin Health builds them). */
     public static function ping(mixed $challenge, bool $enabled): PingResponse
     {
-        return InstallationReporter::pingResponse(\is_string($challenge) ? $challenge : null, self::PLUGIN_NAME, $enabled);
+        return InstallationReporter::pingResponse(\is_string($challenge) ? $challenge : null, self::PLUGIN_SLUG, $enabled);
     }
 
     /** The plugin version from its manifest (the official version source, also shown in the extension manager). */
@@ -204,7 +206,7 @@ final class Reporting
         return new InstallationReporter(
             enabled: $this->enabled && $stored && $site !== null,
             siteUrl: $site ?? '',
-            pluginName: self::PLUGIN_NAME,
+            pluginName: self::PLUGIN_SLUG,
             pluginVersion: $this->pluginVersion,
             systemName: self::SYSTEM_NAME,
             keyChecker: $this->keyChecker(),
