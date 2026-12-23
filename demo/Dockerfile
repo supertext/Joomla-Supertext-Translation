@@ -6,7 +6,7 @@
 
 # PHP 8.5: Joomla 6.2 prints PHP 8.6 deprecations into its pages (spl_object_hash), and the
 # administrator login stops working. Move on when Joomla supports 8.6.
-FROM php:8.5-apache@sha256:256c25149bca6639f538ece3c5dda90684409227dec546b87ca174950569b8f1
+FROM php:8.5-apache@sha256:482f5e761acf3dae9115046094165205ec33f6492de9d0f1fc714a634f2b2d5e
 
 ARG JOOMLA_VERSION=6.2.2
 ARG JOOMLA_LANGUAGES="de-CH fr-FR it-IT"

@@ -122,12 +122,12 @@ jobs:
         run: |
           q() { psql -h 127.0.0.1 -U postgres -d joomla -tA -c "$1"; }
           test "$(q "SELECT title FROM jos_content WHERE language='de-CH' AND title LIKE 'Schweizer%'")" = "Schweizer Schokolade, weltweit versandt"
-          q "SELECT \"fulltext\" FROM jos_content WHERE language='de-CH' AND title LIKE 'Schweizer%'" | grep -q '<strong>Berner</strong>'
+          grep -q '<strong>Berner</strong>' <<< "$(q "SELECT \"fulltext\" FROM jos_content WHERE language='de-CH' AND title LIKE 'Schweizer%'")"
           test "$(q "SELECT COUNT(*) FROM jos_associations a JOIN jos_associations b ON a.key=b.key WHERE a.id=1 AND a.context='com_content.item'")" = "4"
           test "$(q "SELECT COUNT(*) FROM jos_content WHERE state=0 AND language<>'en-GB'")" = "6"
           test "$(q "SELECT COUNT(*) FROM jos_users")" = "2"
       - name: Second run skips existing translations
-        run: php site/cli/joomla.php supertext:translate 1 -n | grep -c skipped | grep -q 3
+        run: test "$(php site/cli/joomla.php supertext:translate 1 -n | grep -c skipped)" = "3"
       - name: Commando Center report and ping
         run: |
           reports=$(grep '^report ' standin.log)
